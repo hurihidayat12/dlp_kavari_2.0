@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Kavari DLP Protector (v2.0)",
+  "version": "2.0",
+  "description": "DLP v2: blokir PII di Gmail & WhatsApp Web; OCR lampiran; UI modern.",
+  "permissions": ["storage","scripting","activeTab","tabs"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://web.whatsapp.com/*",
+    "http://127.0.0.1:8000/*",
+    "https://your-backend.example.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://web.whatsapp.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "icons": { "48": "icon.png", "128": "icon.png" },
+  "web_accessible_resources": [
+    { "resources": ["style.css"], "matches": ["<all_urls>"] }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

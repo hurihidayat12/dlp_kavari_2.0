@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Kavari DLP - Options</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Kavari DLP v2.0 - Pengaturan</h1>
+    <label class="row"><input type="checkbox" id="enabled"> Aktifkan DLP</label>
+    <div class="card">
+      <h3>Aturan Deteksi</h3>
+      <label><input type="checkbox" id="NIK"> NIK (16 digit)</label><br>
+      <label><input type="checkbox" id="NPWP"> NPWP</label><br>
+      <label><input type="checkbox" id="TELEPON"> Nomor Telepon</label><br>
+      <label><input type="checkbox" id="EMAIL"> Alamat Email</label><br>
+      <label><input type="checkbox" id="CC"> Kartu Kredit</label><br>
+      <label><input type="checkbox" id="REKENING"> Rekening</label>
+    </div>
+    <div class="card">
+      <h3>Backend OCR / Server (opsional)</h3>
+      <input id="backendUrl" placeholder="http://127.0.0.1:8000" style="width:100%"/>
+      <p class="muted">Jika diisi, lampiran akan diupload untuk OCR dan pengecekan server-side.</p>
+    </div>
+    <button id="save">Simpan</button>
+    <p id="status"></p>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
+ 
